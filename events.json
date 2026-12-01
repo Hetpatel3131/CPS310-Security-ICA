@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Career Fair",
+    "location": "Student Activity Center"
+  },
+  {
+    "name": "Coding Workshop",
+    "location": "Engineering Lab"
+  },
+  {
+    "name": "Alumni Networking Night",
+    "location": "University Center"
+  }
+]
