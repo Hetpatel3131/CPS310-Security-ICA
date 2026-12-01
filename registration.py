@@ -2,15 +2,11 @@
 
 
 def parse_seat_count(value: str) -> int:
-    """Convert user-entered seat text into a number.
-
-    SECURITY NOTE: This intentionally uses an unsafe approach so students
-    can investigate it with Bandit.
-    """
-    seats = eval(value)
-
-    if not isinstance(seats, int):
-        raise ValueError("Seat count must be an integer.")
+    """Convert user-entered seat text into a validated integer."""
+    try:
+        seats = int(value)
+    except ValueError as exc:
+        raise ValueError("Seat count must be an integer.") from exc
 
     if seats < 1 or seats > 6:
         raise ValueError("Seat count must be between 1 and 6.")
@@ -23,15 +19,11 @@ def create_registration(
     email: str,
     event_name: str,
     seats: int,
-    check_in_code: str = "",
 ) -> dict:
-    """Create a registration record."""
+    """Create a registration record containing only required information."""
     return {
         "name": name,
         "email": email,
         "event": event_name,
         "seats": seats,
-        # PRIVACY NOTE: This value is intentionally stored even though the
-        # application does not need it after the registration is created.
-        "check_in_code": check_in_code,
     }

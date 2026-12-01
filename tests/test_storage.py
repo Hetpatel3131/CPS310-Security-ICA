@@ -14,7 +14,6 @@ def test_save_registration_appends_record(tmp_path):
         "email": "jordan@example.com",
         "event": "Career Fair",
         "seats": 1,
-        "check_in_code": "ABC123",
     }
 
     save_registration(registration, path)

@@ -1,22 +1,12 @@
 """Small network helper used by the event application."""
 
-import subprocess
+import socket
 
 
 def check_host(hostname: str) -> str:
-    """Ping a host once and return the command output.
-
-    SECURITY NOTE: This intentionally builds a shell command from user input
-    so students can investigate and fix it.
-    """
-    command = f"ping -n 1 {hostname}"
-
-    result = subprocess.run(
-        command,
-        shell=True,
-        capture_output=True,
-        text=True,
-        timeout=5,
-    )
-
-    return result.stdout or result.stderr
+    """Resolve a hostname without passing user input to a system shell."""
+    try:
+        address = socket.gethostbyname(hostname)
+        return f"{hostname} resolved to {address}"
+    except socket.gaierror:
+        return f"Could not resolve {hostname}"
